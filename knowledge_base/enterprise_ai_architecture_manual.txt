@@ -1,0 +1,22 @@
+ENTERPRISE AI PRODUCTION & OBSERVABILITY REFERENCE MANUAL
+============================================================
+
+SECTION 1: MULTI-VENDOR MESH & GATEWAY ROUTING
+Enterprise AI systems avoid lock-in to a single inference endpoint by decoupling orchestration from model transport. Routing layers manage vendor failover, HTTP retry backoff, weighted traffic splits, and consolidated spend attribution across providers such as Groq, Google Gemini, and OpenAI-compatible proxies.
+
+Gateway proxies inspect request metadata including tenant identifiers, environment tiers, and correlation tokens to prevent quota exhaustion in one department from starving mission-critical customer workloads. Semantic and exact-match response caches intercept recurring prompts ahead of upstream billable inference.
+
+SECTION 2: DEFENSE-IN-DEPTH GUARDRAILS & SECURITY CONTROLS
+High-assurance deployments layer deterministic validation ahead of semantic model inference. Systematic filters redact government identifiers, payment credentials, and bearer tokens via regex scanning before untrusted text enters model prompts.
+
+Programmable semantic guardrails counter direct and indirect prompt injection by isolating system directives from untrusted document payloads. Following OWASP Top 10 for LLM recommendations, downstream handlers always treat generated model text as untrusted data and enforce least-privilege access scopes across external API tools and non-human credentials.
+
+SECTION 3: HYBRID RETRIEVAL & GROUNDED SYNTHESIS ARCHITECTURE
+Retrieval-Augmented Generation grounds enterprise answers inside curated corporate documentation paired with real-time web context. Effective ingestion pipelines respect semantic paragraph boundaries with balanced chunk windows (typically 300 to 1,000 tokens) and modest overlaps so technical definitions never split across chunks.
+
+Combining fast local keyword or vector candidate selection with cross-encoder reranking balances low-latency lookup against semantic precision, lowering unsupported hallucinations while preserving explicit audit citations for reviewers.
+
+SECTION 4: DISTRIBUTED OBSERVABILITY & CONTINUOUS EVALOPS
+Zero-code tracing frameworks capture parent workflow trees alongside child model, tool, and retriever spans automatically. Recording full rendered prompts, token counts, p95 latencies, and tag filters enables rapid root-cause triage whenever retrieved evidence drifts or upstream API latency spikes.
+
+Continuous evaluation pipelines complement runtime tracing by scoring sampled production traces offline for Faithfulness, Context Recall, Answer Relevancy, and tool-invocation correctness before promoting new model revisions or system prompts into production traffic.

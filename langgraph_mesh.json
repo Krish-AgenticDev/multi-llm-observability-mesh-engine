@@ -1,0 +1,13 @@
+{
+  "python_version": "3.11",
+  "dependencies": [
+    "."
+  ],
+  "graphs": {
+    "observability_research_mesh": {
+      "path": "./src/observability_mesh/studio_entrypoint.py:mesh_runtime",
+      "description": "Five-stage multi-vendor LangGraph intelligence mesh with automatic LangSmith run-tree tracing."
+    }
+  },
+  "env": ".env"
+}

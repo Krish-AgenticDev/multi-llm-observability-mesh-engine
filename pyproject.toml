@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-llm-observability-mesh-engine"
+version = "1.0.0"
+description = "Enterprise multi-vendor LangGraph intelligence mesh featuring zero-code LangSmith run-tree observability, @traceable governance spans, and hybrid Groq + Gemini + Serper orchestration."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "faiss-cpu>=1.8.0",
+    "langchain>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-google-genai>=2.0.0",
+    "langchain-groq>=0.2.0",
+    "langchain-openai>=0.2.0",
+    "langchain-text-splitters>=0.3.0",
+    "langgraph>=0.2.50",
+    "langgraph-cli[inmem]>=0.1.50",
+    "langsmith>=0.2.0",
+    "openai>=1.55.0",
+    "python-dotenv>=1.0.1",
+    "streamlit>=1.39.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
